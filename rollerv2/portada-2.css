@@ -1,0 +1,260 @@
+/* Portada, versión 2. Se carga después de estilo.css y solo en la portada.
+   - Una sola familia, Archivo, que se estrecha en el cartel de artistas. Todo en minúsculas normales.
+   - Tres colores planos: gris #ececec, rojo y negro. Sin sombras, resplandores ni degradados decorativos.
+   - El trazo del cierre está calcado del original. */
+:root{--disp:'Archivo',system-ui,sans-serif;--body:'Archivo',system-ui,sans-serif;--w:1360px;--fs-lg:19px}
+body{font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,52px);line-height:1.05}
+
+.btn,.cab-der .btn{font-family:var(--body);font-weight:600;font-size:17px;letter-spacing:0;text-transform:none;min-height:52px;padding:0 28px}
+.cab{background:var(--paper);backdrop-filter:none;border:0}
+.cab-izq a,.cab-der a{text-transform:none;letter-spacing:0;font-size:16px;font-weight:600}
+.cab-izq a[aria-current=page]{background:none;color:var(--ink);border-color:transparent;text-decoration:underline 3px var(--rojo);text-underline-offset:7px}
+.cab-izq a[aria-current=page]:hover{color:var(--ink)}
+.cab-der .btn{min-height:42px;padding:0 18px;font-size:16px}
+.cab-tel svg{color:inherit}
+.trazo{display:block;overflow:visible}
+
+/* Inicio: solo el titular; debajo asoman las dos puertas */
+.ini-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,2.4vw,34px) 40px;align-items:end;padding-block:clamp(32px,4.4vw,72px) 0}
+.ini h1{grid-column:1/-1;font-size:clamp(42px,8vw,118px);line-height:.94;letter-spacing:-.045em;max-width:13.5em}
+.ini-txt p{max-width:44ch;font-size:clamp(17px,1.5vw,21px);line-height:1.4}
+
+/* Las dos puertas, como dos objetos del oficio: una entrada y una acreditación.
+   Al pasar el ratón, la entrada cambia de reflejo y la acreditación se balancea. */
+.puertas{overflow:clip;background:var(--night);color:#fff;margin-top:clamp(48px,6vw,96px);padding-block:clamp(56px,6vw,96px) clamp(72px,8vw,130px)}
+.mesa{display:grid;grid-template-columns:min(35vw,430px) min(30vw,372px);justify-content:center;gap:clamp(40px,9vw,150px);align-items:start}
+.mesa h3{line-height:.88;letter-spacing:-.045em}
+.mesa dl{margin:0;display:flex;flex-wrap:wrap;gap:14px clamp(20px,2.6vw,44px)}
+.mesa dt{font-size:15px;line-height:1.3;opacity:.8}
+.mesa dd{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.25;font-weight:700;max-width:15em}
+.mesa .btn{--op:#fff;--sobre:var(--ink)}
+.mesa .btn:active{transform:none} /* si se encogiera, la zona pulsable se movería */
+.mesa .btn::after{content:"";position:absolute;inset:0} /* toda la pieza se puede pulsar */
+
+/* Entrada: papel con grano y degradado holográfico hecho con los colores de Roller (morado, magenta,
+   naranja, rojo y cian). Todas las medidas van en cqw: la entrada escala entera con su ancho. */
+.entrada{position:relative;container-type:inline-size;transform:rotate(-5deg);filter:drop-shadow(0 18px 26px rgba(0,0,0,.55));transition:transform 700ms var(--ease-in-out)}
+.talon{--d:7.6cqw;position:relative;display:grid;grid-template-columns:1fr auto;padding:12cqw 7cqw 0;color:#0c0810;
+  background:radial-gradient(70% 34% at 100% 6%,#4fc6f5 0,rgba(79,198,245,0) 100%),radial-gradient(80% 40% at 100% 88%,#ffa64a 0,rgba(255,150,60,0) 100%),radial-gradient(70% 36% at 0 100%,#ff4d58 0,rgba(255,77,88,0) 100%),linear-gradient(118deg,#8f5cf0 8%,#b061ee 34%,#f655ab 68%,#ff7a7a 100%);
+  background-size:150% 130%;background-position:20% 0;transition:background-position 1200ms var(--ease-in-out);
+  mask:radial-gradient(circle 2.5cqw at 50% 0,#0000 96%,#000) 0 0/var(--d) 100% round,radial-gradient(circle 2.5cqw at 50% 100%,#0000 96%,#000) 0 0/var(--d) 100% round,radial-gradient(circle 4.6cqw at 0 31cqw,#0000 97%,#000),radial-gradient(circle 4.6cqw at 100% 31cqw,#0000 97%,#000);mask-composite:intersect}
+/* el papel va encima de todo, también de la tinta, para que la impresión se vea gastada */
+.talon::after{content:"";position:absolute;inset:0;background:url(assets/papel.webp) center/100% 100%;mix-blend-mode:hard-light;opacity:.62;pointer-events:none}
+.talon>*{grid-column:1/-1}
+.talon-logo{grid-column:1;width:30cqw;height:auto;padding:2.4cqw 3cqw;background:#0c0810;justify-self:start;align-self:start}
+.lateral{position:absolute;right:7cqw;top:0;display:flex;height:40cqw;background:#f4f1ee}
+.lateral svg{width:15cqw;height:100%;padding:0 1cqw 2cqw 1.6cqw}
+.lateral span{writing-mode:vertical-rl;padding:7cqw 1cqw 2cqw 0;font-size:4cqw;line-height:1;font-stretch:80%;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.lado-txt{position:absolute;right:7cqw;top:43cqw;writing-mode:vertical-rl;font-size:3.3cqw;line-height:1.35}
+.linea{display:flex;align-items:center;gap:2.4cqw;margin-top:25cqw;font-size:3.7cqw;line-height:1.2;font-stretch:112%;font-weight:500}
+.linea::after{content:"";flex:1;max-width:14cqw;border-top:1.5px solid}
+.talon h3{margin-top:1.6cqw;white-space:nowrap;font-size:14.2cqw;line-height:.86;font-weight:900;font-stretch:125%;letter-spacing:-.055em;text-transform:uppercase}
+.nota{margin-top:4cqw;padding-block:2.4cqw;border-block:1.5px solid;font-size:3.7cqw;line-height:1.25;font-stretch:110%}
+.donde{margin-top:3.4cqw;font-size:8cqw;line-height:.92;font-weight:900;font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase}
+.talon dl{display:grid;grid-template-columns:1fr auto;gap:3cqw 4cqw;margin-top:9cqw}
+.talon dl div:nth-child(2){text-align:right}
+.talon dt{font-size:5cqw;line-height:1.1;font-weight:600;letter-spacing:-.03em;opacity:1}
+.talon dd{font-size:3.7cqw;line-height:1.3;font-weight:500;font-stretch:110%}
+.sello{position:absolute;right:7cqw;bottom:47cqw;width:14cqw;fill:currentColor}
+.mesa .talon .btn{--op:#0c0810;--sobre:#fff;margin-top:5cqw;min-height:max(46px,12cqw);width:100%}
+.codigo{margin:5cqw 0 0;height:23cqw;padding:2.4cqw 3cqw 0;background:#f4f1ee}
+.codigo svg{display:block;width:100%;height:100%}
+
+/* El colgante es un render 3D (assets/colgante.webp): la parte que pasa por detrás de la placa va atenuada.
+   A 22 px por unidad encaja con la ranura; si cambia un tamaño, hay que cambiar el otro. */
+/* Acreditación: placa de metacrilato rojo, con el canto encendido y la impresión en un solo color */
+.pase{--neon:#ff4659;position:relative;margin-top:clamp(84px,10.4vw,152px);perspective:1100px;transform:rotate(1.5deg);transform-origin:50% -420px;transition:transform 700ms var(--ease-in-out)}
+.cinta{position:absolute;z-index:1;left:50%;bottom:calc(100% - 60px);width:132px;max-width:none;height:616px;margin-left:-66px;pointer-events:none;filter:drop-shadow(3px 6px 5px rgba(0,0,0,.6))}
+.placa{position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.7vw,26px);padding:64px 0 24px;border-radius:16px;overflow:hidden;color:var(--neon);
+  background:radial-gradient(120% 70% at 20% 0,rgba(150,12,30,.55),transparent 70%),rgba(38,3,9,.9);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  border:2px solid var(--neon);
+  /* el canto: varias capas a un lado dan el grosor de la placa */
+  box-shadow:inset 0 0 22px rgba(255,50,72,.5),1px 0 #e0263a,2px 1px #e0263a,3px 1px #c91d31,4px 2px #c91d31,5px 2px #a81528,6px 3px #a81528,7px 3px var(--neon),0 0 44px rgba(255,40,62,.28);
+  transform:rotateY(-16deg) rotateX(3deg)}
+.placa::before{content:"";position:absolute;left:50%;top:18px;width:68px;height:17px;margin-left:-34px;border-radius:8px;background:var(--night);box-shadow:0 0 0 2px var(--neon)}
+.fina{margin-inline:18px;padding-top:10px;border-top:2px solid;font-size:clamp(12.5px,.95vw,14px);line-height:1.25;font-weight:600;font-stretch:112%;letter-spacing:-.01em}
+.simbolo{display:block;width:68%;margin:clamp(4px,1vw,16px) auto}
+.placa h3{font-size:clamp(26px,2.95vw,46px);line-height:.95;font-stretch:118%;letter-spacing:-.045em;text-transform:uppercase}
+.fila{display:flex;justify-content:center;white-space:pre}
+.fila span{flex:none;color:transparent;-webkit-text-stroke:1.2px var(--neon)}
+.mesa .placa .btn{--op:var(--neon);--sobre:#22030a;margin:2px 18px 0;font-weight:700}
+dialog .mitades{display:grid;grid-template-columns:1fr 1fr}
+.mitad{display:flex;flex-direction:column;align-items:flex-start;gap:16px;color:#fff}
+.mitad h3{line-height:.95;letter-spacing:-.04em}
+.mitad p{max-width:32ch;line-height:1.4;margin-bottom:auto}
+.roja{padding-left:max(var(--gut),calc((100vw - var(--w))/2 + var(--gut)))}
+.mitad h3{font-size:clamp(40px,5.6vw,92px);line-height:.95;letter-spacing:-.04em}
+.mitad p{max-width:32ch;font-size:clamp(17px,1.4vw,20px);line-height:1.4;margin-bottom:auto}
+.roja{background:var(--rojo)}.negra{background:var(--night)}
+.mitad .btn{--op:#fff;--sobre:var(--ink)}
+
+/* Qué hacemos: la misma mecánica, con la tipografía de esta versión */
+.abre-intro{text-align:left;padding-block:clamp(48px,7vw,110px)}
+.abre-intro .serv-intro{margin:0;max-width:34em;font-size:clamp(20px,2.1vw,30px);line-height:1.35;color:#fff;font-weight:500;letter-spacing:-.01em}
+
+/* Salas: cada una con su forma */
+.salas h2{padding-block:clamp(64px,8vw,120px) clamp(24px,3vw,40px)}
+.sala>img{display:block;width:100%;object-fit:cover}
+.sala:not(.lado)>img{aspect-ratio:1620/690}
+.sala h3{font-size:clamp(40px,5.6vw,92px);line-height:.95;letter-spacing:-.04em}
+.sala:not(.lado) .sala-txt{display:grid;grid-template-columns:1.2fr 1fr auto;gap:20px 48px;align-items:end;padding-block:clamp(24px,2.6vw,40px) clamp(48px,6vw,96px)}
+.lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);background:var(--night);color:#fff}
+.lado>img{height:clamp(420px,46vw,760px)}
+.lado .sala-txt{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(28px,4vw,64px) 32px clamp(28px,4vw,64px) max(var(--gut),calc((100vw - var(--w))/2 + var(--gut)))}
+.lado p{margin-bottom:auto}
+.lado .btn{--op:#fff;--sobre:var(--ink)}
+
+/* Artistas: cartel de festival */
+.cartel{background:var(--rojo);color:var(--ink);padding-block:clamp(64px,8vw,120px)}
+.cartel-cab{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;align-items:end;color:#fff;margin-bottom:clamp(28px,4vw,56px)}
+.cartel-cab p{font-size:clamp(17px,1.4vw,20px);line-height:1.4;max-width:44ch}
+.cartel-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29%);gap:32px;align-items:stretch}
+.cartel ul{list-style:none;padding:0}
+.cartel button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:850 clamp(44px,7.9vw,126px)/.88 var(--disp);font-stretch:66%;white-space:nowrap;letter-spacing:-.02em;text-transform:uppercase}
+.cartel button[aria-pressed=true]{color:#fff}
+.cartel :focus-visible{outline-color:#fff}
+.cartel-fotos{position:relative}
+.cartel-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.cartel-fotos img.on{visibility:visible}
+
+/* Cierre: el trazo del logo recorta la foto */
+.cierre{position:relative;overflow:clip;background:var(--night);color:#fff;padding-block:clamp(72px,10vw,150px)}
+.cierre h2{font-size:clamp(40px,6.4vw,104px);line-height:.95;letter-spacing:-.04em;max-width:7.5em}
+.cierre p{margin-block:clamp(24px,3vw,40px);font-size:clamp(20px,2.1vw,30px);line-height:1.4;font-weight:500}
+.cierre a:not(.btn){text-decoration:none}
+.cierre .btn{--op:#fff;--sobre:var(--ink)}
+.cierre .wrap{position:relative}
+.cierre .trazo{position:absolute;right:-5vw;top:50%;width:48vw;transform:translateY(-50%)}
+.pie{padding-top:48px;border-top:1px solid rgba(255,255,255,.16)}
+
+/* Ventana */
+dialog.elegir{padding:0;width:min(980px,calc(100vw - 32px));box-shadow:none}
+dialog.elegir::backdrop{background:rgba(236,236,236,.88)}
+dialog.elegir .mitad{min-height:400px;padding:36px}
+dialog.elegir .mitad h3{font-size:clamp(36px,4.6vw,60px);max-width:6em}
+dialog.elegir .cerrar{color:#fff;z-index:1}
+dialog.elegir :focus-visible{outline-color:#fff}
+
+@media (hover:hover) and (pointer:fine){
+  .entrada:hover{transform:rotate(-2.5deg)}
+  .entrada:hover .talon{background-position:90% 60%}
+  .pase:hover{transform:rotate(-2deg)}
+  .cab-izq a:hover,.cab-tel:hover{color:var(--rojo)}
+  dialog.elegir .cerrar:hover{color:#fff;opacity:.7}
+}
+@media (max-width:860px){
+  .ini-txt{grid-template-columns:1fr;justify-items:start}
+  .ini h1{font-size:clamp(42px,12.4vw,92px)}
+  .sala:not(.lado) .sala-txt,.lado,.cartel-cab,.cartel-in{grid-template-columns:minmax(0,1fr)}
+  .sala:not(.lado) .sala-txt{justify-items:start}
+  .sala:not(.lado)>img{aspect-ratio:4/3}
+  .lado>img{order:-1;height:auto;aspect-ratio:4/3}
+  .lado .sala-txt{padding-inline:var(--gut)}.lado p{margin:0 0 8px}
+  .cartel-fotos{order:-1;aspect-ratio:1;}
+  .cartel-fotos img{object-position:50% 20%}
+  .cartel button{font-size:12vw;line-height:.92;padding-block:1px}
+  .cierre .trazo{position:static;transform:none;width:112vw;margin:0 0 40px -6vw}
+}
+@media (max-width:860px){
+  .mesa{grid-template-columns:minmax(0,1fr);gap:0}
+  .entrada{width:min(100%,420px);margin:0 auto;transform:rotate(-1.5deg)}
+  .entrada{z-index:1}
+  .cinta{clip-path:inset(270px 0 -20px)} /* la cinta sale de detrás de la entrada */
+  .pase{width:min(80%,340px);margin:196px auto 0;transform:rotate(1deg)}
+  .placa h3{font-size:clamp(34px,10vw,44px)}
+  .fina{font-size:13px}
+}
+@media (max-width:640px){
+
+  dialog .mitades{grid-template-columns:1fr}
+  dialog.elegir .mitad{min-height:0;padding:28px 24px}
+  .cab-izq a{font-size:15px;padding:6px 7px}.cab-der .btn{font-size:14px;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){.entrada,.talon,.pase{transition:none}.entrada:hover{transform:rotate(-5deg)}.pase:hover{transform:rotate(1.5deg)}}
+
+/* ---------- Fundidos ----------
+   Toda la portada va sobre un único fondo oscuro. Ninguna sección tiene borde: las fotos se
+   deshacen por arriba y por abajo y una estela roja (portada-2.js) pasa por detrás de todas. */
+:root{--night:#0c0c0e}
+body{background:var(--night);color:#fff}
+main{position:relative;isolation:isolate;background:var(--night)}
+.estela{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden}
+.estela path{fill:none;stroke:#ff3247;stroke-linecap:round}
+.cab{background:color-mix(in srgb,var(--night) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cab-izq a[aria-current=page],.cab-izq a[aria-current=page]:hover{color:#fff}
+.cab .btn,.ini .btn,.salas .btn{--op:#fff;--sobre:var(--ink)}
+main :focus-visible,.cab :focus-visible{outline-color:#fff}
+.puertas,.cierre,main>section.oscuro,.lado{background:none}
+.puertas{margin-top:0}
+.pie{border:0}
+
+.abre-intro{padding-block:clamp(24px,3vw,48px) clamp(48px,7vw,110px)}
+
+/* Salas: la foto de una se disuelve en la de la otra */
+.salas h2{position:relative;z-index:1;padding-block:clamp(32px,4vw,64px) 0}
+.sala{position:relative}
+.sala:not(.lado)>img{margin-top:clamp(-70px,-4vw,-24px);-webkit-mask-image:linear-gradient(transparent,#000 26%,#000 58%,transparent 98%);mask-image:linear-gradient(transparent,#000 26%,#000 58%,transparent 98%)}
+.sala:not(.lado) .sala-txt{position:relative;margin-top:clamp(-130px,-7vw,-40px);padding-block:0 clamp(24px,3vw,48px)}
+.lado{display:block;margin-top:clamp(-60px,-3vw,-20px)}
+.lado>img{width:78%;margin-left:auto;height:clamp(460px,54vw,860px);-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 62%,transparent),linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(transparent,#000 28%,#000 62%,transparent),linear-gradient(90deg,transparent,#000 46%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lado .sala-txt{position:absolute;z-index:1;left:0;top:0;bottom:0;justify-content:center;width:44%}
+.lado p{margin-bottom:12px}
+
+/* Artistas: el rojo sube desde el fondo y vuelve a él */
+.cartel{margin-top:clamp(-120px,-6vw,-30px);padding-block:clamp(110px,13vw,220px);background:linear-gradient(in oklab,rgba(12,12,14,0),#7d0f1c 24%,#c91a2c 50%,#7d0f1c 78%,rgba(12,12,14,0))}
+.cartel button{color:rgba(255,255,255,.5)}
+.cartel-fotos img{-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 24%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 24%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.cierre{padding-top:clamp(40px,4vw,70px)}
+
+@media (min-width:861px){.sala:not(.lado) .sala-txt{grid-template-columns:auto 1fr auto}.sala:not(.lado) h3{white-space:nowrap}}
+dialog.elegir::backdrop{background:rgba(12,12,14,.82)}
+dialog.elegir .negra{background:#212126}
+@media (max-width:860px){
+  .lado>img{width:100%;height:auto;aspect-ratio:1/1;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent 98%);mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent 98%)}
+  .lado{display:flex;flex-direction:column}
+  .lado>img{order:-1}
+  .lado .sala-txt{position:relative;width:auto;margin-top:-56px;padding-block:0 24px}
+  .cartel-fotos{margin-inline:calc(-1 * var(--gut))}
+}
+
+/* ---------- Qué hacemos ----------
+   Una sola escena a sangre que se deshace en el fondo, el nombre del servicio enorme encima
+   y los siete servicios como cuentas ensartadas en la estela roja (portada-2.js la hace pasar por ellas). */
+.hace{position:relative;isolation:isolate}
+.hace-escena{position:absolute;z-index:-1;inset:0 0 auto;height:clamp(520px,min(56vw,100svh - 140px),980px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 50%,transparent 97%);mask-image:linear-gradient(transparent,#000 24%,#000 50%,transparent 97%)}
+.hace-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hace-escena::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,12,14,.5),rgba(12,12,14,0) 42%,rgba(12,12,14,.5) 64%,rgba(12,12,14,.85) 84%)}
+.hace-cuerpo{padding-top:clamp(56px,6.4vw,110px)}
+.hace-textos{display:grid;margin-top:clamp(150px,min(24vw,100svh - 675px),430px)}
+.hace-item{grid-area:1/1;align-self:end;display:grid;grid-template-columns:1fr auto;gap:clamp(14px,1.6vw,26px) 48px;align-items:center;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity 200ms ease,transform 200ms ease,visibility 0s 200ms}
+.hace-item.on{opacity:1;visibility:visible;transform:none;transition:opacity 500ms ease 160ms,transform 700ms cubic-bezier(.2,.7,.2,1) 160ms}
+.hace-item h3{grid-column:1/-1;font-size:clamp(40px,7vw,104px);line-height:.96;letter-spacing:-.045em;white-space:nowrap}
+.hace-item p{max-width:36em;margin:0;font-size:clamp(17px,1.4vw,21px);line-height:1.45}
+.hace-item .btn{--op:#fff;--sobre:var(--ink)}
+.hace-tira{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:clamp(44px,4.6vw,76px);padding-bottom:26px}
+.hace-tira button{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;border:0;background:none;color:rgba(255,255,255,.66);font:600 16px/1.2 var(--body);text-align:center;cursor:pointer;transition:color 200ms ease}
+.hace-tira button:nth-child(even){transform:translateY(22px)}
+.hace-tira button[aria-pressed=true]{color:#fff}
+.hace-tira i{display:block;width:clamp(68px,6.6vw,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--night);box-shadow:0 0 0 2px #ff3247;transition:transform 350ms cubic-bezier(.2,.7,.2,1),box-shadow 200ms ease}
+.hace-tira i img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter 200ms ease}
+/* --viaje: lo que tarda la luz en llegar desde el círculo anterior */
+.hace-tira [aria-pressed=true] i{transform:scale(1.14);box-shadow:0 0 0 3px #fff,0 0 34px 4px rgba(255,50,71,.75);transition-delay:var(--viaje,0ms)}
+.hace-tira [aria-pressed=true] img,.hace-tira button:hover img{filter:none}
+.hace-tira span{max-width:8.5em}
+.abre-intro{padding-block:clamp(56px,6vw,96px) clamp(48px,7vw,110px)}
+@media (max-width:860px){
+  .hace-escena{height:min(150vw,820px)}
+  .hace-textos{margin-top:min(62vw,420px)}
+  .hace-item{grid-template-columns:minmax(0,1fr);justify-items:start;align-self:start}
+  .hace-item h3{font-size:min(10.8vw,72px);white-space:normal;min-height:1.92em;display:flex;align-items:flex-end}
+  .hace-item p{min-height:4.35em}
+  /* sin rótulos: el nombre ya está arriba, y así caben las siete en una fila */
+  .hace-tira{gap:7px;margin-top:40px}
+  .hace-tira button:nth-child(even){transform:translateY(12px)}
+  .hace-tira i{width:100%;max-width:72px}
+  .hace-tira [aria-pressed=true] i{transform:scale(1.1)}
+  .hace-tira span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:reduce){.hace-item,.hace-item.on,.hace-tira i{transform:none;transition:opacity 200ms ease}}
