@@ -1,0 +1,15 @@
+/* PRUEBA SOLO EN LA PORTADA: tipografía al estilo de Live Nation Special Events.
+   Titulares grandes en Nunito Sans 800 en mayúsculas (como Avenir Heavy); títulos de tarjeta,
+   menú, botones y líneas pequeñas en Barlow Condensed en mayúsculas y espaciada (como Berthold).
+   El texto corrido sigue en la fuente general. Si se aprueba, pasa a estilo.css. */
+[data-pagina="portada"] .t1,[data-pagina="portada"] .t2{font-family:"Nunito Sans",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:0}
+[data-pagina="portada"] .t1{line-height:.98}
+[data-pagina="portada"] .t2{line-height:1}
+[data-pagina="portada"] .t3,[data-pagina="portada"] .t4,[data-pagina="portada"] .serv-txt strong,[data-pagina="portada"] .art figcaption strong{font-family:"Barlow Condensed",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:3px;line-height:1.05}
+[data-pagina="portada"] .t3{font-size:clamp(26px,2.4vw,35px)}
+[data-pagina="portada"] .t4,[data-pagina="portada"] .serv-txt strong,[data-pagina="portada"] .art figcaption strong{font-size:clamp(20px,1.8vw,24px)}
+[data-pagina="portada"] .cab-izq a,[data-pagina="portada"] .cab-der a,[data-pagina="portada"] .btn,[data-pagina="portada"] .serv-linea,[data-pagina="portada"] .cat,[data-pagina="portada"] .chip{font-family:"Barlow Condensed",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:2.5px}
+[data-pagina="portada"] .cab-izq a,[data-pagina="portada"] .cab-der a{font-size:16px}
+[data-pagina="portada"] .btn{font-size:17px}
+[data-pagina="portada"] .serv-linea,[data-pagina="portada"] .chip{font-size:14px}
+@media (max-width:620px){[data-pagina="portada"] .cab-izq a{font-size:14px;letter-spacing:1.5px}[data-pagina="portada"] .cab-der .btn{font-size:13px;letter-spacing:1.5px}}
