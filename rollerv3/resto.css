@@ -103,3 +103,5 @@
 @media (min-width:761px) and (max-width:1180px){.piezas[style*="3"]{padding-bottom:var(--baja)}}
 @media (min-width:761px) and (max-width:1180px){.piezas[style*="3"]:has(li:last-child:nth-child(odd)){padding-bottom:var(--baja,40px)}}
 @media (max-width:380px){.piezas h3{font-size:20px}}
+/* Dos espacios con foto seguidos (Sala Pandora): en móvil, uno por fila para que el texto no tape la foto */
+@media (max-width:760px){.piezas[style*="3"]:has(.retrato+.retrato){grid-template-columns:1fr}.piezas:has(.retrato+.retrato) li{min-height:300px;transform:none;animation:none}.piezas[style*="3"]:has(.retrato+.retrato) li:last-child:nth-child(odd){margin-top:0;min-height:220px}}

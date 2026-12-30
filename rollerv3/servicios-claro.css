@@ -1,4 +1,3 @@
-/* Páginas de servicio en blanco corporativo. Se carga después de servicios.css y solo cambia colores y el fundido de la foto */
 .enclaro{--negro:var(--paper);--linea:rgba(28,28,28,.22)}
 .enclaro .marco{color:var(--ink)}
 .enclaro .cab.baja::before{background:rgba(70,6,16,.8)}

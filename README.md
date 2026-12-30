@@ -34,5 +34,6 @@ En las versiones 1 y 2 las páginas de promotoras, empresas, salas y servicios s
 - **Textos pendientes (versiones 1 y 2):** los avisos visibles de contenido pendiente llevan en el código `class="pend"`.
 - **Dosieres y fichas en PDF:** los enlaces apuntan a `/descargas/` y esos archivos no están aquí.
 - **Tipografía:** se ve con Archivo, de Google Fonts. `estilo.css`, en las versiones 1 y 2, busca además Atyp Display en `fonts/`, que no está incluida.
-- **Fotos:** falta confirmar el permiso de uso. En la versión 3, las de los cinco eventos son provisionales, recortadas de una captura.
+- **Fotos:** falta confirmar el permiso de uso. Las tres de la sección de prensa (`assets/prensa/`) son de los medios que publicaron cada noticia.
+- **Prensa (versión 3):** las tres noticias están escritas en `index.html`; todavía no se leen de un servidor.
 - **Buscadores:** las direcciones `canonical` apuntan a `www.rollergroup.es`; hay que ajustarlas si las rutas finales son otras.

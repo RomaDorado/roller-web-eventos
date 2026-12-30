@@ -40,7 +40,6 @@
 .verobra .fl{color:var(--vivo);transition:transform 240ms var(--ease-out)}
 .obra:active{transform:scale(.985)}
 
-/* Qué incluye: tarjetas a dos alturas, cada una con su fondo: blanca, foto en rojo, roja y negra con onda */
 .piezas{--baja:clamp(34px,5.4vw,96px);display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:clamp(10px,1vw,18px);margin-top:clamp(28px,3vw,54px);padding-bottom:var(--baja)}
 .piezas li{position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:28px;min-height:calc(102vw/var(--k));padding:clamp(18px,1.6vw,28px);border-radius:var(--r)}
 .piezas li:nth-child(even){transform:translateY(var(--baja))}
