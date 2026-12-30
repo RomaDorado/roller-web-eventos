@@ -20,7 +20,7 @@
 }
 
 /* Portada: el menú señala la sección que se está viendo (en las demás páginas ya viene marcada en el HTML).
-   Al pulsar, se marca el destino y no parpadea por las secciones de paso. Artistas cuenta como «Nosotros» */
+   Al pulsar, se marca el destino y no parpadea por las secciones de paso. Los artistas de las salas cuentan como «Salas» */
 if (document.body.dataset.pagina === 'portada-3') {
   const secc = [...document.querySelectorAll('main > section')], enl = document.querySelectorAll('.cab nav a, .menu a');
   let pend = 0, fijo = 0, ahora = null;
@@ -31,7 +31,7 @@ if (document.body.dataset.pagina === 'portada-3') {
   const mirar = () => {
     pend = 0; if (performance.now() < fijo) return;
     const v = secc.findLast(s => s.getBoundingClientRect().top < innerHeight * .4);
-    marcar(v ? (v.id === 'artistas' ? 'nosotros' : v.id) : '');
+    marcar(v ? (v.id === 'artistas' ? 'espacios' : v.id) : '');
   };
   const pedir = () => { pend ||= requestAnimationFrame(mirar); };
   enl.forEach(a => a.addEventListener('click', () => {
