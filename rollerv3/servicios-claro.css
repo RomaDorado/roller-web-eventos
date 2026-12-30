@@ -1,0 +1,34 @@
+/* Páginas de servicio en blanco corporativo. Se carga después de servicios.css y solo cambia colores y el fundido de la foto */
+.enclaro{--negro:var(--paper);--linea:rgba(28,28,28,.22)}
+.enclaro .marco{color:var(--ink)}
+.enclaro .cab.baja::before{background:rgba(70,6,16,.8)}
+.enclaro .cab.clara{color:var(--ink)}.enclaro .cab.clara::before{background:rgba(236,236,236,.86)}
+.enclaro .cab.clara .logo img{opacity:0}.enclaro .cab.clara .logo img+img{opacity:1}
+.enclaro .cab.clara .bola{background:rgba(28,28,28,.09)}
+.enclaro .hero.int{color:#fff}
+/* la foto se deshace en el blanco y el titular va en negro sobre él */
+.enclaro .int .escena{inset:0 -2% 20%;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+.enclaro .int .sombra{background:linear-gradient(to top,rgba(236,236,236,1) 16%,rgba(236,236,236,.9) 40%,rgba(236,236,236,.55) 52%,rgba(236,236,236,0) 68%),linear-gradient(rgba(11,9,10,.72),rgba(11,9,10,0) 24%)}
+.enclaro .int-txt{color:var(--ink)}
+.enclaro .arco{background:radial-gradient(circle at 100% 88%,#d31a2b,rgba(211,26,43,.72) 18cqi,rgba(211,26,43,0) 52cqi)}
+.enclaro .halo::before{content:none}
+.enclaro .apunte p{color:#4a4a4a}
+.enclaro h2 em{color:var(--gris)}
+.enclaro .serv .mandos .aro{color:var(--ink)}
+.enclaro .serv .mandos .aro:not([disabled]):active{background:var(--ink);color:#fff}
+@media (hover:hover) and (pointer:fine){
+  .enclaro .int .pil,.enclaro .cab.clara .pil{--barre:var(--ink);--sobre:#fff}
+  .enclaro .int .aro{--barre:var(--ink);--sobre:#fff}
+}
+/* Textos para buscadores (30-12): coletilla del titular, guía y dudas (textos_seo.py) */
+.oscura .hero h1 small{word-spacing:normal;display:block;margin-top:.7em;font-size:clamp(18px,1.7vw,30px);line-height:1.15;letter-spacing:-.02em;text-transform:none;font-weight:400}
+.guia .apunte>div p+p{margin-top:1em}
+.guia .claves{font-weight:400;font-size:clamp(20px,1.5vw,26px);letter-spacing:-.03em;color:#6b6b6b;margin-top:clamp(40px,4.4vw,80px)}
+.enclaro .guia .cols{margin-top:18px}
+.dudas{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,96px);align-items:start;margin-top:clamp(24px,2.6vw,46px)}
+.dudas .preg{grid-column:auto}
+.dudas .preg details p{max-width:40em}
+.pidelo{position:sticky;top:110px;display:grid;gap:18px;justify-items:start;padding:clamp(24px,2.2vw,38px);border-radius:24px;background:var(--rojo);color:#fff}
+.pidelo h3{font-weight:400;font-size:clamp(28px,2.6vw,46px);line-height:1;letter-spacing:-.05em;text-wrap:balance}
+.enclaro .int .pidelo .pil,.pidelo .pil{background:#fff;color:var(--ink);margin-top:clamp(12px,3vw,56px)}
+@media (max-width:900px){.dudas{grid-template-columns:1fr}.pidelo{position:static}}

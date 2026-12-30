@@ -40,6 +40,18 @@ h2>span{display:block}
 .logo img+img,.cab.clara .logo img{opacity:0}.cab.clara .logo img+img{opacity:1}
 .cab nav{display:flex;margin-right:12px}
 .cab nav a{padding:12px clamp(10px,1.4vw,22px);font-size:15px;font-weight:500}
+/* Relleno que barre el botón de izquierda a derecha al pasar el ratón. portada-3.js pone encima una
+   copia del botón (.capa) con el fondo --barre y la letra --sobre: así el texto se lee en las dos mitades. Vuelve por donde vino */
+:where(.pil,.aro,.contorno,.bola){position:relative;isolation:isolate}
+.capa{position:absolute;inset:0;display:inherit;align-items:inherit;justify-content:inherit;place-items:inherit;gap:inherit;padding:inherit;border-radius:99px;background:var(--barre,var(--rojo));color:var(--sobre,#fff);clip-path:inset(0 100% 0 0);transition:clip-path 450ms cubic-bezier(.32,.72,0,1);pointer-events:none}
+:is(.aro,.contorno)>.capa{inset:-1px;border:1px solid transparent}
+@media (hover:hover) and (pointer:fine){:is(.pil,.aro,.contorno,.bola):not([disabled]):hover>.capa,.dos a:hover .capa{clip-path:inset(0)}}
+/* Dónde estás: la línea de la cabecera se engorda bajo la sección. Blanca sobre la foto, roja sobre el cristal claro */
+.cab nav{align-self:stretch}.cab nav a{position:relative;display:flex;align-items:center}
+.cab nav a::after,.cab .pil[aria-current]::after{content:"";position:absolute;left:clamp(10px,1.4vw,22px);right:clamp(10px,1.4vw,22px);bottom:0;height:4px;border-radius:4px 4px 0 0;background:#fff;opacity:0;transform:scaleX(.4);transition:transform 240ms var(--ease-out),opacity 160ms ease,background-color 200ms ease}
+.cab nav a[aria-current]::after{opacity:1;transform:none}
+.cab .pil[aria-current]{position:relative}.cab .pil[aria-current]::after{left:20px;right:20px;bottom:-14px;opacity:1;transform:none}
+.cab.clara nav a::after,.cab.clara .pil[aria-current]::after,.fichada .cab nav a::after{background:var(--rojo)}
 .bola{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.17);transition:background-color 200ms ease,transform 140ms var(--ease-out)}
 .cab.clara .bola{background:rgba(28,28,28,.09)}
 .pil{display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap;transition:background-color 200ms ease,color 200ms ease,transform 140ms var(--ease-out)}
@@ -131,7 +143,7 @@ figcaption{padding-top:10px;font-size:17px;letter-spacing:-.02em}
 @media (min-width:1001px) and (hover:hover) and (pointer:fine){
   .serv .mandos{display:none}
   .pista{--c:clamp(74px,7.2vw,132px);--g:clamp(6px,.7vw,12px);column-gap:var(--g);display:block;height:clamp(440px,42vw,720px);margin:clamp(34px,3.6vw,64px) var(--gut) 0;padding:0;overflow:clip;cursor:pointer}
-  .carta{position:absolute;inset:0 auto 0 0;width:calc(100% - 6*(var(--c) + var(--g)));border-radius:0}
+  .carta{position:absolute;inset:0 auto 0 0;width:calc(100% - var(--otras,6)*(var(--c) + var(--g)));border-radius:0}
   .carta::before{content:none}
   .carta .caja{height:100%;aspect-ratio:auto;border-radius:0;transform:none}
   .carta .caja img{animation:none;inset:-4% -9%;height:108%;transform:none}
@@ -176,6 +188,7 @@ h3{font-weight:400;font-size:clamp(25px,2.2vw,38px);line-height:1;letter-spacing
 .pie-in{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:34px 40px}
 .pie-in img{margin-bottom:16px}.pie-in p{max-width:32ch}
 .pie h3{font-size:14px;letter-spacing:0;margin-bottom:8px;color:rgba(255,255,255,.62)}
+.pie li:not(:has(a)){padding-block:5px}
 .pie li a,.pie-legal a,.pie-legal button{display:inline-block;padding-block:5px;overflow-wrap:anywhere}
 .pie-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:44px;font-size:14px;color:rgba(255,255,255,.66)}
 .pie-legal div{display:flex;gap:20px}
@@ -237,9 +250,9 @@ h3{font-weight:400;font-size:clamp(25px,2.2vw,38px);line-height:1;letter-spacing
 :is(.pil,.bola,.aro,.contorno,.puerta,.rojo,.dos a):active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){
   .cab nav a:hover,.pie a:hover{text-decoration:underline;text-underline-offset:5px}
-  .hero .aro:hover,.chips a:hover{background:#fff;color:var(--ink)}
-  .giro .aro:hover,.mandos .aro:not([disabled]):hover,.contorno:hover{background:var(--ink);color:#fff}
-  .pil:hover,.dos a:hover .pil{background:var(--rojo);color:#fff}.dos a:hover img{transform:scale(1.04)}.cab.clara .pil:hover{background:var(--ink)}
+  .chips a:hover{background:#fff;color:var(--ink)}.hero .aro{--barre:#fff;--sobre:var(--ink)}
+  .giro .aro,.mandos .aro:not([disabled]),.contorno{--barre:var(--ink);--sobre:#fff}
+  .pil,.dos .pil{--barre:var(--rojo);--sobre:#fff}.dos a:hover img{transform:scale(1.04)}.cab.clara .pil{--barre:var(--ink)}
   .puerta:hover .fl{transform:translate(3px,-3px)}.rojo:hover .punto{transform:translateX(5px)}
   .agenda:hover span{color:var(--rojo)}
   .eventos a:hover strong{color:var(--rojo);transform:translateX(12px)}.eventos a:hover img{transform:scale(1.06)}
@@ -292,6 +305,7 @@ h3{font-weight:400;font-size:clamp(25px,2.2vw,38px);line-height:1;letter-spacing
   .menu:popover-open{display:grid;opacity:1;transform:none}
   @starting-style{.menu:popover-open{opacity:0;transform:scale(.96)}}
   .menu a{padding:13px 14px;font-size:22px;letter-spacing:-.04em}
+  .menu a[aria-current]{display:flex;align-items:center;justify-content:space-between;color:var(--rojo)}.menu a[aria-current]::after{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 }
 @media (max-width:760px){
   .hero{height:auto;min-height:calc(100svh - 2*var(--marco));display:flex;flex-direction:column;justify-content:flex-end;gap:26px;padding:min(82vw,46svh) var(--gut) var(--gut)}
@@ -326,3 +340,4 @@ h3{font-weight:400;font-size:clamp(25px,2.2vw,38px);line-height:1;letter-spacing
   .pie-in{grid-template-columns:1.25fr 1fr;column-gap:22px}
   .dos{grid-template-columns:1fr}.dos a{aspect-ratio:16/11;gap:10px}.dos a::after{background:linear-gradient(to top,rgba(20,2,6,.94),rgba(20,2,6,.8) 48%,rgba(20,2,6,0) 82%)}.dos img{object-position:50% 80%}.dos a{background:#140206}.dos a:first-child img{top:-82%;height:170%}.dos .para{font-size:13px;text-wrap:balance}.dos .pil{min-height:50px}.elegir h2{font-size:clamp(17px,5.1vw,24px)}
 }
+@media (prefers-reduced-motion:reduce){.cab nav a::after{transform:none;transition:opacity 160ms ease}}

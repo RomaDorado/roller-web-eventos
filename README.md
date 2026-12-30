@@ -6,9 +6,9 @@ Las tres versiones de diseño, cada una en su carpeta y completa: con sus págin
 | --- | --- |
 | [`rollerv1`](rollerv1) | Primera portada, con ventana de propuesta de dos fotos |
 | [`rollerv2`](rollerv2) | Portada oscura, con la entrada de concierto y la acreditación |
-| [`rollerv3`](rollerv3) | Portada roja y clara, con parallax y páginas de artistas y eventos |
+| [`rollerv3`](rollerv3) | Portada roja y clara, con parallax, y todas las páginas interiores con el mismo estilo |
 
-Lo que cambia entre versiones es sobre todo la portada. Las páginas de promotoras, empresas, salas y servicios son las mismas en las tres.
+En las versiones 1 y 2 las páginas de promotoras, empresas, salas y servicios son las mismas. La versión 3 tiene las suyas, con diseño y textos nuevos.
 
 ## Archivos de la versión 3
 
@@ -20,16 +20,19 @@ Lo que cambia entre versiones es sobre todo la portada. Las páginas de promotor
 | `gracias-*.html` | Páginas tras enviar el formulario |
 | `sala-pandora.html`, `supra.html` | Salas |
 | `servicio-*.html` | Servicios |
-| `portada-3.css`, `portada-3.js` | Estilo y animaciones de la portada, los artistas y los eventos |
-| `estilo.css` | Estilo del resto de páginas |
+| `portada-3.css`, `portada-3.js` | Estilo y animaciones de la portada, los botones y la ventana de propuesta |
+| `interiores.css` | Estilo común de las páginas interiores |
+| `servicios.css`, `servicios-claro.css` | Páginas de servicio |
+| `resto.css` | Salas, promotoras, empresas, gracias, artistas y eventos |
 | `zona.js` | Formularios, ventana de propuesta y medición |
 | `assets/` | Fotos y logos |
 
 ## Antes de abrirlas al público
 
 - **Formularios:** solo envían si la web está en `rollergroup.es`, a `/api/contacto` (se cambia en `ENDPOINT`, al principio de `zona.js`). En cualquier otra dirección llevan a la página de gracias **sin enviar nada**.
-- **Textos pendientes:** `promotoras.html`, `empresas.html`, `gracias-empresas.html`, `sala-pandora.html` y `supra.html` tienen avisos visibles de contenido pendiente. En el código llevan `class="pend"`.
+- **Textos pendientes (versión 3):** `promotoras.html`, `empresas.html`, `sala-pandora.html` y `supra.html` tienen partes con texto de relleno en latín («Lorem ipsum», «Ut enim», «Duis aute»).
+- **Textos pendientes (versiones 1 y 2):** los avisos visibles de contenido pendiente llevan en el código `class="pend"`.
 - **Dosieres y fichas en PDF:** los enlaces apuntan a `/descargas/` y esos archivos no están aquí.
-- **Tipografía:** se ve con Archivo, de Google Fonts. `estilo.css` busca además Atyp Display en `fonts/`, que no está incluida.
+- **Tipografía:** se ve con Archivo, de Google Fonts. `estilo.css`, en las versiones 1 y 2, busca además Atyp Display en `fonts/`, que no está incluida.
 - **Fotos:** falta confirmar el permiso de uso. En la versión 3, las de los cinco eventos son provisionales, recortadas de una captura.
 - **Buscadores:** las direcciones `canonical` apuntan a `www.rollergroup.es`; hay que ajustarlas si las rutas finales son otras.

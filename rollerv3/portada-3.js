@@ -1,15 +1,54 @@
 /* Portada, versión 3. El parallax de scroll está en portada-3.css; aquí va lo que necesita código. */
 
-/* Cabecera: clara en cuanto el inicio deja de estar detrás. Sin escuchar el scroll */
+/* Cabecera: transparente arriba, con fondo cuando el titular llega a ella y clara cuando el inicio deja de estar detrás.
+   Se mide el scroll: dentro de un marco los márgenes de IntersectionObserver no cuentan y al volver arriba se quedaba con fondo */
 {
-  const cab = document.querySelector('.cab');
-  new IntersectionObserver(([e]) => cab.classList.toggle('clara', !e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(document.querySelector('.hero'));
-  new IntersectionObserver(([e]) => cab.classList.toggle('baja', e.boundingClientRect.top < 76), { rootMargin: '-76px 0px 0px 0px', threshold: [0, .5, .97, 1] }).observe(document.querySelector('h1'));
+  const cab = document.querySelector('.cab'), ini = document.querySelector('.hero'), h1 = document.querySelector('h1');
+  let pend = 0;
+  const mirar = () => {
+    pend = 0;
+    const t = h1.getBoundingClientRect().top, f = ini.getBoundingClientRect().bottom;
+    cab.classList.toggle('baja', scrollY > 8 && t < 76);
+    cab.classList.toggle('clara', f < 72);
+  };
+  const pedir = () => { pend ||= requestAnimationFrame(mirar); };
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir); mirar();
+}
+{
   const menu = document.querySelector('.menu');
   menu.addEventListener('click', e => { if (e.target.closest('a')) menu.hidePopover(); });
 }
 
-/* Ventana «¿Qué quieres organizar?»: la misma al pulsar cualquier [data-elegir] y al llegar al final de la portada.
+/* Portada: el menú señala la sección que se está viendo (en las demás páginas ya viene marcada en el HTML).
+   Al pulsar, se marca el destino y no parpadea por las secciones de paso. Artistas cuenta como «Nosotros» */
+if (document.body.dataset.pagina === 'portada-3') {
+  const secc = [...document.querySelectorAll('main > section')], enl = document.querySelectorAll('.cab nav a, .menu a');
+  let pend = 0, fijo = 0, ahora = null;
+  const marcar = id => {
+    if (id === ahora) return; ahora = id;
+    enl.forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  const mirar = () => {
+    pend = 0; if (performance.now() < fijo) return;
+    const v = secc.findLast(s => s.getBoundingClientRect().top < innerHeight * .4);
+    marcar(v ? (v.id === 'artistas' ? 'nosotros' : v.id) : '');
+  };
+  const pedir = () => { pend ||= requestAnimationFrame(mirar); };
+  enl.forEach(a => a.addEventListener('click', () => {
+    const h = a.getAttribute('href'); if (h[0] !== '#') return;
+    fijo = performance.now() + 1500; marcar(h.slice(1)); setTimeout(pedir, 1520);
+  }));
+  for (const g of ['wheel', 'touchstart']) addEventListener(g, () => { fijo = 0; pedir(); }, { passive: true });
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir); mirar();
+}
+
+/* Relleno de los botones: una copia con los colores cambiados que se descubre de izquierda a derecha (portada-3.css, .capa) */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.pil,.aro,.contorno,.bola').forEach(b => {
+  const c = document.createElement('span'); c.className = 'capa'; c.setAttribute('aria-hidden', 'true');
+  c.append(...[...b.childNodes].map(n => n.cloneNode(true))); b.append(c);
+});
+
+/* Ventana «¿Qué quieres organizar?»: la misma al pulsar cualquier [data-elegir] y al llegar al final de la portada, los servicios y las salas (body data-final).
    Crece desde el botón y vuelve a él al cerrarse */
 const dlg = document.querySelector('dialog.elegir');
 if (dlg) {
@@ -32,13 +71,14 @@ if (dlg) {
     if (dlg.open) return;
     origen = boton; alFinal = final; porScroll = false;
     const e = getComputedStyle(boton);
-    copia.textContent = boton === pil ? pil.textContent : '';
-    copia.dataset.fondo = boton === pil ? e.backgroundColor : 'var(--rojo)'; copia.dataset.letra = e.color;
+    const encima = boton === pil && pil.matches(':hover');
+    copia.textContent = boton === pil ? pil.firstChild.textContent : '';
+    copia.dataset.fondo = boton === pil ? encima ? e.getPropertyValue('--barre') || 'var(--rojo)' : e.backgroundColor : 'var(--rojo)'; copia.dataset.letra = encima ? e.getPropertyValue('--sobre') || '#fff' : e.color;
     dlg.classList.remove('lista'); dlg.classList.toggle('fija', !final);
     dlg.showModal(); medir(); encajar(); void dlg.offsetWidth;
     dlg.classList.add('lista'); if (boton === pil) pil.classList.add('fuera');
   };
-  // Antes que zona.js, que la abriría sin crecer (en las páginas interiores antiguas sigue haciéndolo)
+  // Antes que zona.js, que la abriría sin crecer
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-elegir]');
     if (b) { e.preventDefault(); e.stopPropagation(); abrir(b, false); }
@@ -47,8 +87,8 @@ if (dlg) {
   addEventListener('resize', () => { if (dlg.open) { medir(); encajar(); } });
 
   // Final de la portada: se abre a menos de 90 px y se recoge al subir más de 320. Se mide el scroll en vez de usar un observador:
-  // dentro de un marco (iframe) los márgenes del observador no cuentan y con el zoom de Windows no saltaba
-  if (document.body.dataset.pagina === 'portada-3') {
+  // dentro de un marco los márgenes del observador no cuentan y con el zoom de Windows no saltaba
+  if (document.body.dataset.pagina === 'portada-3' || 'final' in document.body.dataset) {
     let pend = 0;
     const mirar = () => {
       pend = 0;
@@ -154,7 +194,7 @@ if (document.querySelector('.pista')) {
   let mx = 0, my = 0, px = 0, py = 0, cuadro = 0, antes = 0, medidas = null;
   const medirAbanico = () => {
     const o = cartas[0].offsetWidth, W = pista.clientWidth, g = parseFloat(getComputedStyle(pista).columnGap);
-    medidas = { o, g, c: (W - o) / 6 - g, r: getComputedStyle(cartas[0].querySelector('.caja')).getPropertyValue('--r') };
+    medidas = { o, g, c: (W - o) / (cartas.length - 1) - g, r: getComputedStyle(cartas[0].querySelector('.caja')).getPropertyValue('--r') };
   };
   const pintar = () => {
     const { o, g, c, r } = medidas; let x = 0;

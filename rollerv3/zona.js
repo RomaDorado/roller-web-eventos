@@ -6,7 +6,7 @@
    - PROTOTIPO: fuera de rollergroup.es no se envía nada; se va directo a la página de gracias. */
 {
   const EN_WEB = /(^|\.)rollergroup\.es$/.test(location.hostname);
-  const ENDPOINT = '/api/contacto'; // o /api/solicitudes: por confirmar (campo «tipo» = promotora | empresa)
+  const ENDPOINT = '/api/contacto'; // o /api/solicitudes: lo decide Contre (campo «tipo» = promotora | empresa)
 
   const ss = {
     get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
