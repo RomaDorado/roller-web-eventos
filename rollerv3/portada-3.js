@@ -158,9 +158,9 @@ if (tira) {
   new IntersectionObserver(([e]) => { vista = e.isIntersecting; seguir(); }, { threshold: .4 }).observe(tira);
 }
 
-/* Fotos de las salas y de la ventana: con ratón, cada una lleva encima su gemela en color (assets/color, mismo encuadre), que aparece al pasar por ella (portada-3.css, .gemela) */
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.sala .foto img,.dos img').forEach(i => {
-  const g = i.cloneNode(); g.src = i.getAttribute('src').replace('/v3/', '/color/'); g.alt = ''; g.loading = 'lazy'; g.classList.add('gemela'); i.after(g);
+/* Fotos de las salas, la ventana y las tarjetas de las páginas interiores: con ratón, cada una lleva encima su gemela en color (assets/color y color3, mismo encuadre), que aparece al pasar por ella (portada-3.css, .gemela) */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.sala .foto img,.dos img,.obra>img,.retrato>.fondo,.ficha-foto img,.tira img[src*="/ar-"]').forEach(i => {
+  const g = i.cloneNode(); g.src = i.getAttribute('src').replace('/v3/', '/color/').replace('/serv3/ar-', '/artistas/').replace('/serv3/', '/color3/'); g.alt = ''; g.loading = 'lazy'; g.classList.add('gemela'); i.after(g);
 });
 
 /* Servicios. Con ratón y pantalla ancha (abanico): se abre el que tiene el ratón encima o el foco.

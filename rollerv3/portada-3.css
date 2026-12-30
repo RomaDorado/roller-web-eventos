@@ -122,14 +122,15 @@ figcaption{padding-top:10px;font-size:17px;letter-spacing:-.02em}
 @media (hover:hover) and (pointer:fine){
   .foto:has(>.gemela){position:relative}
   .gemela{opacity:0;transition:opacity 260ms ease,transform 500ms var(--ease-out)}
+  :is(.obra,.ficha-foto)>.gemela{position:absolute;inset:0}
   .foto>.gemela{position:absolute;left:0;top:0}
-  :is(.sala,.dos a):hover .gemela,.dos a:focus-visible .gemela,.sala:focus-within .gemela{opacity:1}
-  :is(.ev-foto,.tira .foto){position:relative;isolation:isolate}
-  :is(.ev-foto,.tira .foto) img{filter:grayscale(1) brightness(1.2) contrast(1.05);transition:transform 420ms var(--ease-out),filter 260ms ease}
-  .tira img:is([src*=pignoise],[src*=campello]){filter:grayscale(1) brightness(2.1)}
-  :is(.ev-foto,.tira .foto)::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#ff5a62,#d31a2b 60%,#8d1020);mix-blend-mode:multiply;transition:opacity 260ms ease;pointer-events:none}
-  :is(.eventos,.tira) a:is(:hover,:focus-visible) img[src]{filter:none}
-  :is(.eventos a,.tira a):is(:hover,:focus-visible) :is(.ev-foto,.foto)::after{opacity:0}
+  :is(.sala,.dos a,.obra,.retrato,.ficha-foto,.tira a):hover .gemela,:is(.dos a,.obra,.tira a):focus-visible .gemela,.sala:focus-within .gemela{opacity:1}
+  :is(.ev-foto,.artistas .foto){position:relative;isolation:isolate}
+  :is(.ev-foto,.artistas .foto) img{filter:grayscale(1) brightness(1.2) contrast(1.05);transition:transform 420ms var(--ease-out),filter 260ms ease}
+  .artistas img:is([src*=pignoise],[src*=campello]){filter:grayscale(1) brightness(2.1)}
+  :is(.ev-foto,.artistas .foto)::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#ff5a62,#d31a2b 60%,#8d1020);mix-blend-mode:multiply;transition:opacity 260ms ease;pointer-events:none}
+  :is(.eventos,.artistas) a:is(:hover,:focus-visible) img[src]{filter:none}
+  :is(.eventos,.artistas) a:is(:hover,:focus-visible) :is(.ev-foto,.foto)::after{opacity:0}
 }
 /* Prensa: tres recortes a distinta altura; la cabecera del medio manda, como en un periódico */
 .prensa{padding-top:0}
