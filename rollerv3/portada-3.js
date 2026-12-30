@@ -158,6 +158,11 @@ if (tira) {
   new IntersectionObserver(([e]) => { vista = e.isIntersecting; seguir(); }, { threshold: .4 }).observe(tira);
 }
 
+/* Fotos de las salas y de la ventana: con ratón, cada una lleva encima su gemela en color (assets/color, mismo encuadre), que aparece al pasar por ella (portada-3.css, .gemela) */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.sala .foto img,.dos img').forEach(i => {
+  const g = i.cloneNode(); g.src = i.getAttribute('src').replace('/v3/', '/color/'); g.alt = ''; g.loading = 'lazy'; g.classList.add('gemela'); i.after(g);
+});
+
 /* Servicios. Con ratón y pantalla ancha (abanico): se abre el que tiene el ratón encima o el foco.
    En táctil: el desplazamiento es el del navegador; aquí se marca la tarjeta central, flechas y arrastre con ratón */
 if (document.querySelector('.pista')) {
@@ -190,7 +195,7 @@ if (document.querySelector('.pista')) {
   // Abanico: cada pieza tiene una apertura de 0 a 1 y entre todas suman 1. Un muelle sin rebote las lleva a su sitio
   // desde donde estén, así que se puede cambiar de idea a mitad y los huecos no se mueven. La foto acompaña al ratón
   const calma = matchMedia('(prefers-reduced-motion:reduce)');
-  const piezas = cartas.map(el => ({ el, img: el.querySelector('img'), a: 0, v: 0 }));
+  const piezas = cartas.map(el => ({ el, fotos: el.querySelectorAll('.caja>img'), a: 0, v: 0 }));
   let mx = 0, my = 0, px = 0, py = 0, cuadro = 0, antes = 0, medidas = null;
   const medirAbanico = () => {
     const o = cartas[0].offsetWidth, W = pista.clientWidth, g = parseFloat(getComputedStyle(pista).columnGap);
@@ -198,12 +203,11 @@ if (document.querySelector('.pista')) {
   };
   const pintar = () => {
     const { o, g, c, r } = medidas; let x = 0;
-    for (const { el, img, a } of piezas) {
+    for (const { el, fotos, a } of piezas) {
       const v = c + a * (o - c), corte = (o - v) / 2;
       el.style.transform = `translateX(${(x - corte).toFixed(2)}px)`;
       el.style.clipPath = `inset(0 ${corte.toFixed(2)}px round ${r})`;
-      img.style.translate = `${(px * a).toFixed(2)}px ${(py * a).toFixed(2)}px`;
-      img.style.scale = (1.14 - .14 * a).toFixed(4);
+      for (const f of fotos) { f.style.translate = `${(px * a).toFixed(2)}px ${(py * a).toFixed(2)}px`; f.style.scale = (1.14 - .14 * a).toFixed(4); }
       x += v + g;
     }
   };
@@ -228,7 +232,7 @@ if (document.querySelector('.pista')) {
   const montar = () => {
     if (abanico.matches) { if (activa < 0) poner(1); medirAbanico(); piezas.forEach((p, i) => { p.a = i === activa ? 1 : 0; p.v = 0; }); pintar(); return; }
     cancelAnimationFrame(cuadro); cuadro = 0; medidas = null;
-    piezas.forEach(({ el, img }) => { el.style.transform = el.style.clipPath = img.style.translate = img.style.scale = ''; });
+    piezas.forEach(({ el, fotos }) => { el.style.transform = el.style.clipPath = ''; fotos.forEach(f => { f.style.translate = f.style.scale = ''; }); });
   };
   new ResizeObserver(montar).observe(pista);
   abanico.addEventListener('change', () => { montar(); if (!abanico.matches) ir(activa, 'instant'); });
